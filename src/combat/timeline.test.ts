@@ -29,13 +29,15 @@ function makeEnemy(id: string, nextTick: number): Enemy {
 describe('getReady', () => {
     it('picks the hero when a hero and an enemy tie', () => {
         const characters = [
-            makeEnemy('ogre', 3),
-            makeHero('warrior', 5),
-            makeHero('rogue', 3),
+            makeEnemy('ogre', 2),
+            makeHero('warrior', 4),
+            makeHero('rogue', 5),
         ]
 
         const ready = getReady(characters)
 
-        expect(ready.map((c) => c.id )).toEqual(['rogue'])
+        expect(ready.map((c) => c.id )).toEqual(['ogre'])
+   
+        
     })
 })

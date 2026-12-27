@@ -22,6 +22,18 @@ export interface Enemy extends Combatant {
 
 
 export function getReady(characters: Character[]): Character[] {
-    return[]
-}
+    if (characters.length === 0) return [];
+    // lowest nextTick value
+    const lowestTick = Math.min(...characters.map((c) => c.nextTick));
+    // Filter by lowest nextTick
+    const nextUp = characters.filter((c) => c.nextTick === lowestTick);
+    // Check for heroes first
+    const readyHeroes = nextUp.filter((c) => c.side === 'hero');
+    if (readyHeroes.length > 0) {
+        return readyHeroes;
+    }
+    // Otherwise, return next to act Enemy
+    return [nextUp[0]];
+}   
+
 
