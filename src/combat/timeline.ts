@@ -1,7 +1,8 @@
 type EnemyType = 'ogre' | 'goblin'
 type HeroClass = 'warrior' | 'rogue'
+export type Character = Hero | Enemy
 
-interface Character {
+interface Combatant {
     id: string
     name: string
     nextTick: number
@@ -9,13 +10,18 @@ interface Character {
     currentHP: number
 }
 
-interface Hero extends Character {
+export interface Hero extends Combatant {
     side: 'hero'
     heroClass: HeroClass
 }
 
-interface Enemy extends Character {
+export interface Enemy extends Combatant {
     side: 'enemy'
     enemyType: EnemyType
+}
+
+
+export function getReady(characters: Character[]): Character[] {
+    return[]
 }
 
