@@ -32,8 +32,21 @@ export function getReady(characters: Character[]): Character[] {
     if (readyHeroes.length > 0) {
         return readyHeroes;
     }
-    // Otherwise, return next to act Enemy
+    // Otherwise, return next-to-act Enemy
     return [nextUp[0]];
 }   
 
 
+export function takeTurn(characters: Character[], targetId: string, actionCost: number): Character[] {
+    // Handle empty character list
+    if (characters.length === 0) return [];
+    // Handle non-positive costs
+    if (actionCost < 1) return characters;
+    
+    return  characters.map((c) => {
+        if (character.id === targetId) {
+            return {...c, nextTick: actionCost};
+        }
+        return c;
+    });
+}
