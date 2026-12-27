@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { getReady } from './timeline'
-import { Enemy, Hero } from './timeline'
+import { getReady, takeTurn } from './timeline'
+import type { Enemy, Hero } from './timeline'
 
 function makeHero(id: string, nextTick: number): Hero {
     return {
@@ -76,9 +76,8 @@ describe('takeTurn', () => {
 
         const next = takeTurn(characters, 'rogue', 5)
 
-
-
-        expect(next).toEqual() 
+        expect(next.map((c) => c.nextTick)).toEqual([3,4,8])
+        expect(characters.map((c) => c.nextTick)).toEqual([3,4,3])
     })
     
 })

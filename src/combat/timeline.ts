@@ -44,8 +44,8 @@ export function takeTurn(characters: Character[], targetId: string, actionCost: 
     if (actionCost < 1) return characters;
     
     return  characters.map((c) => {
-        if (character.id === targetId) {
-            return {...c, nextTick: actionCost};
+        if (c.id === targetId) {
+            return {...c, nextTick: (c.nextTick + actionCost)};
         }
         return c;
     });
