@@ -38,11 +38,16 @@ export function getReady(characters: Character[]): Character[] {
 
 
 export function takeTurn(characters: Character[], targetId: string, actionCost: number): Character[] {
-    // Handle empty character list
-    if (characters.length === 0) return [];
-    // Handle non-positive costs
-    if (actionCost < 1) return characters;
     
+    // Handle empty character list
+    if (characters.length === 0) throw new Error (`Function takeTurn received empty character list`);
+    
+    // Handle non-positive costs
+    if (actionCost < 1) throw new Error (`Cost cannot be less than 1. Received ${actionCost}`);
+    
+    // Handle unmatched ID
+    if (!characters.some((c) => c.id === targetId)) throw new Error (`No character with ID ${targetId}`);
+
     return  characters.map((c) => {
         if (c.id === targetId) {
             return {...c, nextTick: (c.nextTick + actionCost)};
